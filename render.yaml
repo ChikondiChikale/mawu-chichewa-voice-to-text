@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: mawu
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm --prefix server ci --omit=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: AUTH_TOKEN
+        sync: false
